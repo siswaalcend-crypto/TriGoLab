@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrigoLab — Laboratorium Virtual Trigonometri Kelas 11</title>
+<style>
+:root{--ink:#1B2140;--mut:#5C6485;--bg:#F3F5FC;--card:#fff;--line:#DFE4F3;--ok:#1E9E5A;--bad:#E03131;--warn:#E8890C;
+--c:#2F6FED;--cs:#E7EFFF;--cd:#1B4FC0}
+[data-st=pesawat]{--c:#2F6FED;--cs:#E7EFFF;--cd:#1B4FC0}
+[data-st=kapal]{--c:#0B9E9E;--cs:#DDF5F4;--cd:#06706F}
+[data-st=menara]{--c:#F07C1B;--cs:#FFEEDD;--cd:#B85507}
+[data-st=ekonomi]{--c:#7A3FF2;--cs:#EFE7FF;--cd:#5524BD}
+[data-st=grafik]{--c:#E0357D;--cs:#FFE5F0;--cd:#A81C57}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+h1,h2,h3,h4{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:0 0 .4em}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* header */
+.top{background:#141A3A;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(10,15,50,.25)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Trebuchet MS",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.logo span{background:linear-gradient(90deg,#6FA8FF,#3FD6D0,#FFB25B,#B58CFF,#FF7FB3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tabs button{border:0;background:rgba(255,255,255,.08);color:#D7DCF5;padding:8px 13px;border-radius:999px;font-weight:600;font-size:.9rem}
+.tabs button:hover{background:rgba(255,255,255,.18)}
+.tabs button.on{background:#fff;color:#141A3A}
+
+.view{display:none;padding:22px 0 60px}
+.view.on{display:block}
+
+/* hero */
+.hero{background:radial-gradient(circle at 12% 20%,#2F6FED55,transparent 40%),radial-gradient(circle at 85% 15%,#E0357D55,transparent 40%),radial-gradient(circle at 60% 95%,#0B9E9E55,transparent 45%),#141A3A;color:#fff;border-radius:22px;padding:38px 32px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.9rem);max-width:15em}
+.hero p{max-width:44em;color:#D3D9F5;margin:.4em 0 1.2em}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;background:var(--c);color:#fff;box-shadow:0 3px 0 var(--cd);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cd)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 3px 0 #C9D0EA}
+.btn.sm{padding:7px 12px;font-size:.88rem;border-radius:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.step{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#141A3A;color:#fff;margin-right:8px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin-top:14px}
+.stcard{background:var(--card);border-radius:18px;padding:18px;border:2px solid var(--cs);border-top:8px solid var(--c);cursor:pointer;transition:transform .12s,box-shadow .12s;text-align:left;color:inherit}
+.stcard:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(20,26,58,.12)}
+.stcard .em{font-size:2.2rem;line-height:1}
+.stcard h3{color:var(--cd);margin:.35em 0 .15em}
+.stcard small{color:var(--mut);display:block;min-height:3.1em}
+.pg3{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pg3 i{font-style:normal;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:#EEF0F8;color:#8A91AD}
+.pg3 i.y{background:var(--cs);color:var(--cd)}
+details.rumus{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:18px}
+details.rumus summary{font-weight:800;cursor:pointer;font-family:"Trebuchet MS",sans-serif;font-size:1.05rem}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.rgrid div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:.93rem}
+.rgrid h4{font-size:.9rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+
+/* station bar */
+.stbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stbar button{border:2px solid var(--c);background:#fff;color:var(--cd);font-weight:700;padding:8px 14px;border-radius:999px}
+.stbar button.on{background:var(--c);color:#fff}
+.panel{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.phead{background:var(--c);color:#fff;padding:16px 22px}
+.phead h2{margin:0;font-size:1.4rem}
+.phead p{margin:.25em 0 0;opacity:.95}
+.pbody{padding:18px 22px}
+
+/* lab */
+.labgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.labgrid{grid-template-columns:1fr}}
+svg.scene{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--cs);background:#fff}
+.scene .lb{font:600 13px "Segoe UI",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.scene .lbc{fill:var(--cd)}
+.scene .sm{font-size:11px;font-weight:500;fill:#5C6485}
+.scene .sc{stroke:var(--c);fill:none}.scene .sd{stroke:var(--cd);fill:none}
+.scene .fc{fill:var(--c)}.scene .fd{fill:var(--cd)}.scene .fs{fill:var(--cs)}
+.scene .dash{stroke:#7C86A8;stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.scene .arc{stroke:var(--cd);stroke-width:2.2;fill:var(--c);fill-opacity:.18}
+.scene .ax{stroke:#3A4266;stroke-width:1.5}.scene .gr{stroke:#E3E7F4;stroke-width:1}
+.ctrl{margin-bottom:12px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem}
+.ctrl output{color:var(--cd);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--c);height:26px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 12px}
+.chips button{border:1px solid var(--c);background:var(--cs);color:var(--cd);border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:700}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.outs div{background:var(--cs);border-radius:12px;padding:9px 12px}
+.outs small{display:block;color:var(--cd);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.4px}
+.outs b{font-size:1.12rem}
+.fbox{background:#141A3A;color:#fff;border-radius:12px;padding:12px 14px;font-size:.95rem;margin:10px 0}
+.fbox small{color:#AEB7E0;display:block;font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.5px;margin-bottom:3px}
+.misi{border:2px dashed var(--c);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.93rem}
+.misi h4{color:var(--cd);margin-bottom:.3em}
+.misi details{margin:.35em 0}
+.misi summary{cursor:pointer;font-weight:600}
+.misi details p{margin:.3em 0 .3em 1em;color:var(--cd);font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+
+/* matching */
+.mbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.mprog{flex:1;min-width:140px;height:12px;background:var(--cs);border-radius:99px;overflow:hidden}
+.mprog i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.mstat{font-weight:700;color:var(--cd);font-size:.9rem}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcols h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
+.mi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-bottom:9px;padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:.98rem;color:var(--ink);position:relative;transition:transform .1s,border-color .1s}
+.mi:hover{border-color:var(--c);transform:translateY(-1px)}
+.mi.sel{border-color:var(--c);background:var(--cs);box-shadow:0 0 0 3px var(--cs)}
+.mi.ok{border-color:var(--ok);background:#E6F7EE;color:#0F5E35;cursor:default;transform:none}
+.mi.no{animation:shake .4s;border-color:var(--bad);background:#FFE9E9}
+.mi .pn{position:absolute;left:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:.78rem;display:grid;place-items:center}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.mk{cursor:pointer}
+.mk circle{fill:#fff;stroke:var(--c);stroke-width:3}
+.mk text{font:800 15px "Trebuchet MS",sans-serif;fill:var(--cd);pointer-events:none}
+.mk:hover circle,.mk:focus circle{fill:var(--cs)}
+.mk.sel circle{fill:var(--c)}.mk.sel text{fill:#fff}
+.mk.ok circle{fill:var(--ok);stroke:#0F5E35}.mk.ok text{fill:#fff}
+.mk.no circle{fill:var(--bad);stroke:var(--bad)}.mk.no text{fill:#fff}
+.mk:focus{outline:none}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:14px}
+.names .mi{margin:0;min-height:48px;font-size:.92rem}
+.result{margin-top:16px;padding:18px;border-radius:16px;background:var(--cs);text-align:center}
+.result .stars{font-size:2.2rem;letter-spacing:4px}
+.result h3{color:var(--cd)}
+.hint{color:var(--mut);font-size:.9rem;margin:.2em 0 1em}
+
+/* LKPD */
+.lk{background:#fff;border-radius:20px;border:1px solid var(--line);padding:26px}
+.lkhead{border:3px solid #141A3A;border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.lkhead h2{font-size:1.5rem}
+.idg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.idg label{font-size:.82rem;font-weight:700;color:var(--mut)}
+.lk input[type=text],.lk textarea{width:100%;border:1.5px solid #C9D0EA;border-radius:9px;padding:7px 10px;font:inherit;background:#FBFCFF}
+.lk textarea{min-height:110px;resize:vertical}
+.lk input.short{width:120px;text-align:center;font-weight:700}
+.keg{margin:22px 0;border-radius:18px;border:2px solid var(--cs);overflow:hidden;break-inside:avoid-page}
+.keg>header{background:var(--c);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.keg>header h3{margin:0}
+.keg .kb{padding:16px 18px}
+.stim{background:var(--cs);border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+@media(max-width:760px){.stim{grid-template-columns:1fr}.mcols{gap:8px}.lk{padding:14px}}
+.stim h4{color:var(--cd)}
+.eks{margin:12px 0;padding:10px 14px;border-left:5px solid var(--c);background:#FAFBFF;border-radius:0 12px 12px 0;font-size:.94rem}
+.eks .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.eks input{max-width:200px}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;break-inside:avoid}
+.q.benar{border-color:var(--ok);background:#F2FBF6}.q.salah{border-color:var(--bad);background:#FFF5F5}.q.sebagian{border-color:var(--warn);background:#FFF8EC}
+.qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qh b{background:var(--c);color:#fff;border-radius:8px;padding:2px 10px}
+.qh span{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--cs);color:var(--cd)}
+.qh .qs{margin-left:auto;background:#141A3A;color:#fff}
+.q label.o{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:9px;cursor:pointer}
+.q label.o:hover{background:var(--cs)}
+.q table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+.q th,.q td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+.q th{background:var(--cs);color:var(--cd)}
+.q td.c,.q th.c{text-align:center;width:64px}
+.bahas{margin-top:10px;padding:10px 14px;border-radius:10px;background:#141A3A;color:#fff;font-size:.93rem}
+.bahas[hidden]{display:none}
+.bahas b{color:#FFD88A}
+.lkfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.skor{font-weight:800;font-size:1.1rem;padding:10px 16px;border-radius:12px;background:#141A3A;color:#fff}
+.skor[hidden]{display:none}
+ul.tight{margin:.3em 0;padding-left:1.2em}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 0 30px}
+:focus-visible{outline:3px solid #FFB000;outline-offset:2px}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .top,.noprint,footer{display:none!important}
+ .view{display:none!important;padding:0}
+ #v-lkpd{display:block!important}
+ .lk{border:0;padding:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <div class="logo">🧪 <span>TrigoLab</span></div>
+ <div class="tabs" id="tabs">
+  <button data-tab="home">🏠 Beranda</button>
+  <button data-tab="lab">🔬 Lab Virtual</button>
+  <button data-tab="jodoh">🧩 Jodohkan Rumus</button>
+  <button data-tab="label">🎯 Jodohkan Gambar</button>
+  <button data-tab="lkpd">📝 LKPD HOTS</button>
+ </div>
+</div></div>
+
+<main class="wrap">
+ <section class="view" id="v-home"></section>
+ <section class="view" id="v-lab"></section>
+ <section class="view" id="v-jodoh"></section>
+ <section class="view" id="v-label"></section>
+ <section class="view" id="v-lkpd"></section>
+</main>
+<footer>TrigoLab · Laboratorium Virtual Matematika · Trigonometri Kelas 11 SMA · Persiapan Praktikum Ujian Akhir Semester</footer>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const fmt=(x,d=1)=>Number(x).toLocaleString('id-ID',{maximumFractionDigits:d});
+const pad3=b=>String(Math.round(b)).padStart(3,'0');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(n,x,y)=>`<g class="mk" data-side="L" data-key="${n}" tabindex="0" role="button" aria-label="Bagian nomor ${n}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${n}</text></g>`;
+const tx=(x,y,s,a='middle',c='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="lb ${c}" text-anchor="${a}">${s}</text>`;
+
+const ST=[
+ {id:'pesawat',nm:'Pesawat',em:'✈️',topik:'Sudut elevasi & depresi',desc:'Perbandingan trigonometri pada segitiga siku-siku.'},
+ {id:'kapal',nm:'Kapal',em:'🚢',topik:'Aturan sinus & cosinus',desc:'Jurusan tiga angka dan jarak pelayaran.'},
+ {id:'menara',nm:'Menara',em:'🗼',topik:'Jumlah & selisih sudut',desc:'Mengukur tinggi menara dari dua titik pengamatan.'},
+ {id:'ekonomi',nm:'Ekonomi',em:'📈',topik:'Model musiman & sudut rangkap',desc:'Omzet penjualan yang naik-turun secara periodik.'},
+ {id:'grafik',nm:'Grafik',em:'📊',topik:'Lingkaran satuan & grafik fungsi',desc:'Hubungan sudut, sin, cos, dan bentuk grafiknya.'}
+];
+const stOf=id=>ST.find(s=>s.id===id);
+
+/* ====================== GAMBAR ====================== */
+function drawPesawat(p,m){
+ const L=m==='label',H=m==='lkpd',t=rad(p.th),gy=315,r=44;
+ let V=230,dx=V/Math.tan(t); if(dx>400){V*=400/dx;dx=400}
+ const px=110,py=gy-V,qx=px+dx,d=p.h/Math.tan(t),s=p.h/Math.sin(t);
+ let o=`<rect width="600" height="360" fill="#EAF3FF"/><g fill="#fff"><ellipse cx="455" cy="46" rx="50" ry="14"/><ellipse cx="480" cy="36" rx="30" ry="13"/><ellipse cx="270" cy="30" rx="36" ry="10"/></g>
+ <rect y="${gy}" width="600" height="45" fill="#BFE3B4"/><rect x="${qx-26}" y="${gy}" width="150" height="12" fill="#55607A"/><line x1="${qx-14}" y1="${gy+6}" x2="${qx+118}" y2="${gy+6}" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+ <line class="dash" x1="${px}" y1="${py}" x2="${Math.min(px+dx+70,592)}" y2="${py}"/><line class="dash" x1="${px}" y1="${py}" x2="${px}" y2="${gy}"/>
+ <rect x="${px}" y="${gy-10}" width="10" height="10" fill="none" stroke="#7C86A8"/>
+ <line class="sc" stroke-width="4" x1="${px}" y1="${gy}" x2="${qx}" y2="${gy}"/><line class="sd" stroke-width="3" x1="${px}" y1="${py}" x2="${qx}" y2="${gy}"/>
+ <path class="arc" d="M${px},${py} L${px+r},${py} A${r},${r} 0 0 1 ${px+r*Math.cos(t)},${py+r*Math.sin(t)} Z"/>
+ <path class="arc" d="M${qx},${gy} L${qx-r},${gy} A${r},${r} 0 0 1 ${qx-r*Math.cos(t)},${gy-r*Math.sin(t)} Z"/>
+ <circle cx="${qx}" cy="${gy}" r="5" class="fd"/>
+ <g transform="translate(${px},${py})"><polygon points="-4,0 -20,-22 -9,-22 10,0" class="fd"/><polygon points="-4,2 -18,18 -8,18 10,2" class="fd"/><polygon points="-28,0 -38,-15 -29,-15 -20,0" class="fd"/><ellipse rx="32" ry="7.5" class="fc"/><circle cx="20" cy="-1" r="2.5" fill="#fff"/></g>`;
+ const a2=t/2;
+ if(L){o+=mk(1,px+dx*.72+30,py-20)+mk(2,px+74*Math.cos(a2),py+74*Math.sin(a2))+mk(3,px-24,(py+gy)/2)+mk(4,(px+qx)/2,gy+26)+mk(5,(px+qx)/2+26,(py+gy)/2-8)+mk(6,qx-74*Math.cos(a2),gy-74*Math.sin(a2))}
+ else{o+=tx(Math.min(px+dx*.7+40,520),py-8,'garis horizontal','middle','sm')+tx(px+70*Math.cos(a2)+14,py+70*Math.sin(a2)+5,'θ = '+p.th+'°','middle','lbc')
+ +tx(px-8,(py+gy)/2,'h = '+fmt(p.h,0)+' m','end')+tx((px+qx)/2,gy+32,H?'d = ?':'d = '+fmt(d,0)+' m')
+ +tx((px+qx)/2+14,(py+gy)/2-10,H?'s = ?':'s = '+fmt(s,0)+' m','start')+tx(qx-60*Math.cos(a2)-6,gy-60*Math.sin(a2)+4,'θ','end','lbc')+tx(qx+50,gy+30,'landasan','middle','sm')}
+ return o;
+}
+function drawKapal(p,m){
+ const L=m==='label',H=m==='lkpd',b1=rad(p.b1),b2=rad(p.b2);
+ const Q=[p.d1*Math.sin(b1),p.d1*Math.cos(b1)],R=[Q[0]+p.d2*Math.sin(b2),Q[1]+p.d2*Math.cos(b2)];
+ const xs=[0,Q[0],R[0]],ys=[0,Q[1],R[1]],x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const sc=Math.min(420/Math.max(x1-x0,1),205/Math.max(y1-y0,1),5),ox=300-(x0+x1)/2*sc,oy=200+(y0+y1)/2*sc;
+ const M=a=>[ox+a[0]*sc,oy-a[1]*sc],P_=M([0,0]),Q_=M(Q),R_=M(R);
+ const mid=(a,b,off)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return[(a[0]+b[0])/2-dy/n*off,(a[1]+b[1])/2+dx/n*off]};
+ const nar=a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]}" y2="${a[1]-52}" stroke="#3A4266" stroke-width="1.6"/><polygon points="${a[0]},${a[1]-60} ${a[0]-5},${a[1]-50} ${a[0]+5},${a[1]-50}" fill="#3A4266"/>`;
+ const barc=(a,b,r)=>b<=0?'':`<path class="arc" d="M${a[0]},${a[1]} L${a[0]},${a[1]-r} A${r},${r} 0 ${b>Math.PI?1:0} 1 ${a[0]+r*Math.sin(b)},${a[1]-r*Math.cos(b)} Z"/>`;
+ const a1=Math.atan2(P_[1]-Q_[1],P_[0]-Q_[0]),a2=Math.atan2(R_[1]-Q_[1],R_[0]-Q_[0]);
+ let df=a2-a1; while(df>Math.PI)df-=2*Math.PI; while(df<=-Math.PI)df+=2*Math.PI;
+ const bis=a1+df/2,ri=20,PR=Math.hypot(R[0],R[1]),ang=Math.abs(deg(df));
+ let o=`<rect width="600" height="360" fill="#DDF3F6"/>`;
+ for(const y of[46,118,190,262,334]){let d=`M-10,${y}`;for(let i=0;i<21;i++)d+=` q15,-7 30,0`;o+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>`}
+ o+=nar(P_)+nar(Q_)+barc(P_,b1,24)+barc(Q_,b2,24)
+ +`<path class="arc" d="M${Q_[0]},${Q_[1]} L${Q_[0]+ri*Math.cos(a1)},${Q_[1]+ri*Math.sin(a1)} A${ri},${ri} 0 0 ${df>0?1:0} ${Q_[0]+ri*Math.cos(a2)},${Q_[1]+ri*Math.sin(a2)} Z" style="fill-opacity:.45"/>
+ <line class="sc" stroke-width="4" x1="${P_[0]}" y1="${P_[1]}" x2="${Q_[0]}" y2="${Q_[1]}"/><line class="sc" stroke-width="4" x1="${Q_[0]}" y1="${Q_[1]}" x2="${R_[0]}" y2="${R_[1]}"/>
+ <line class="sd" stroke-width="3" stroke-dasharray="9 6" x1="${P_[0]}" y1="${P_[1]}" x2="${R_[0]}" y2="${R_[1]}"/>
+ <rect x="${P_[0]-9}" y="${P_[1]-7}" width="18" height="14" rx="3" fill="#5b4636"/><circle cx="${Q_[0]}" cy="${Q_[1]}" r="5" class="fd"/>
+ <g transform="translate(${R_[0]},${R_[1]})"><path d="M-17,1 L17,1 L11,11 L-11,11 Z" class="fd"/><rect x="-2" y="-16" width="2.6" height="17" fill="#5b4636"/><path d="M2,-15 L13,-2 L2,-2 Z" fill="#fff" stroke="#3A4266"/></g>`;
+ if(L){const m3=mid(mid(P_,Q_,0),Q_,-24),m5=mid(P_,R_,24);
+  o+=mk(1,P_[0]-26,P_[1]-52)+mk(2,P_[0]+50*Math.sin(b1*.62),P_[1]-50*Math.cos(b1*.62))+mk(3,m3[0],m3[1])+mk(4,Q_[0]+44*Math.cos(bis),Q_[1]+44*Math.sin(bis))+mk(5,m5[0],m5[1])}
+ else{const m1=mid(P_,Q_,-16),m2=mid(Q_,R_,-16),m3=mid(P_,R_,18);
+  o+=tx(P_[0]-8,P_[1]-54,'U','end','sm')+tx(Q_[0]-8,Q_[1]-54,'U','end','sm')
+  +tx(P_[0]+44*Math.sin(b1/2),P_[1]-44*Math.cos(b1/2)+4,pad3(p.b1)+'°','middle','lbc')+tx(Q_[0]+44*Math.sin(b2/2),Q_[1]-44*Math.cos(b2/2)+4,pad3(p.b2)+'°','middle','lbc')
+  +tx(m1[0],m1[1]+4,p.d1+' km')+tx(m2[0],m2[1]+4,p.d2+' km')+tx(m3[0],m3[1]+4,H?'PR = ?':fmt(PR)+' km','middle','lbc')
+  +tx(P_[0]-14,P_[1]+22,'P (pelabuhan)','middle')+tx(Q_[0]+12,Q_[1]+4-10,'Q','start')+tx(R_[0]+22,R_[1]+8,'R','start')
+  +(H?'':tx(Q_[0]+40*Math.cos(bis),Q_[1]+40*Math.sin(bis)+4,fmt(ang)+'°','middle','sm'))}
+ return o;
+}
+function kapalCalc(p){let d=Math.abs(p.b2-p.b1);if(d>180)d=360-d;const q=180-d,pr=Math.sqrt(Math.max(0,p.d1*p.d1+p.d2*p.d2-2*p.d1*p.d2*Math.cos(rad(q))));
+ const b1=rad(p.b1),b2=rad(p.b2),x=p.d1*Math.sin(b1)+p.d2*Math.sin(b2),y=p.d1*Math.cos(b1)+p.d2*Math.cos(b2);return{q,pr,br:(deg(Math.atan2(x,y))+360)%360}}
+function drawMenara(p,m){
+ const L=m==='label',H=m==='lkpd',ta=Math.tan(rad(p.a)),tb=Math.tan(rad(p.b));
+ const h=p.d*ta*tb/(tb-ta),xA=h/ta,xB=h/tb,s=Math.min(410/xA,235/h),gy=315,tX=495,ax=tX-xA*s,bx=tX-xB*s,ty=gy-h*s;
+ const man=x=>`<g stroke="#3A4266" stroke-width="2.4" fill="none" stroke-linecap="round"><circle cx="${x-9}" cy="${gy-27}" r="5" fill="#FFD9B0"/><path d="M${x-9},${gy-22} v13 M${x-9},${gy-9} l-5,9 M${x-9},${gy-9} l5,9 M${x-14},${gy-17} h10"/></g>`;
+ const arc=(x,a,r)=>`<path class="arc" d="M${x},${gy} L${x+r},${gy} A${r},${r} 0 0 0 ${x+r*Math.cos(a)},${gy-r*Math.sin(a)} Z"/>`;
+ let o=`<rect width="600" height="360" fill="#FFF6EA"/><circle cx="70" cy="56" r="26" fill="#FFD27A"/><rect y="${gy}" width="600" height="45" fill="#D9C7A8"/>`;
+ o+=`<line class="dash" x1="${tX}" y1="${ty}" x2="${tX}" y2="${gy}"/>`;
+ let tw=`<g class="sd" stroke-width="2.4"><line x1="${tX-18}" y1="${gy}" x2="${tX}" y2="${ty}"/><line x1="${tX+18}" y1="${gy}" x2="${tX}" y2="${ty}"/>`;
+ for(let i=0;i<5;i++){const f0=i/5,f1=(i+1)/5,w0=18*(1-f0),w1=18*(1-f1),y0=gy-(gy-ty)*f0,y1=gy-(gy-ty)*f1;tw+=`<line x1="${tX-w0}" y1="${y0}" x2="${tX+w1}" y2="${y1}"/><line x1="${tX+w0}" y1="${y0}" x2="${tX-w1}" y2="${y1}"/>`}
+ o+=tw+`</g><circle cx="${tX}" cy="${ty}" r="5" fill="#E03131"/>`;
+ o+=arc(ax,rad(p.a),46)+arc(bx,rad(p.b),34)
+ +`<line class="sc" stroke-width="2.6" x1="${ax}" y1="${gy}" x2="${tX}" y2="${ty}"/><line class="sc" stroke-width="2.6" x1="${bx}" y1="${gy}" x2="${tX}" y2="${ty}"/>
+ <line stroke="#3A4266" stroke-width="3" x1="${ax}" y1="${gy}" x2="${tX}" y2="${gy}"/>`+man(ax)+man(bx);
+ if(L){o+=mk(1,tX+36,(ty+gy)/2)+mk(2,ax+72*Math.cos(rad(p.a/2)),gy-72*Math.sin(rad(p.a/2)))+mk(3,bx+60*Math.cos(rad(p.b/2)),gy-60*Math.sin(rad(p.b/2)))+mk(4,(ax+bx)/2,gy+26)+mk(5,ax+(tX-ax)*.5-12,gy+(ty-gy)*.5-20)}
+ else{o+=tx(ax+66*Math.cos(rad(p.a/2)),gy-66*Math.sin(rad(p.a/2))+4,'α = '+p.a+'°','start','lbc')+tx(bx+50*Math.cos(rad(p.b/2)),gy-50*Math.sin(rad(p.b/2))+4,'β = '+p.b+'°','start','lbc')
+ +tx((ax+bx)/2,gy+32,'d = '+p.d+' m')+tx(tX+24,(ty+gy)/2,H?'h = ?':'h = '+fmt(h)+' m','start')+tx(ax-6,gy+32,'A','end')+tx(bx+4,gy+32,'B','start')}
+ return o;
+}
+function drawEkonomi(p,m){
+ const L=m==='label',lab=m==='lab',X0=62,X1=575,Y0=36,Y1=300,X=t=>X0+(X1-X0)*t/24,Y=v=>Y1-(Y1-Y0)*v/60;
+ const P=t=>p.D+p.A*Math.sin(2*Math.PI/p.T*(t-p.c));
+ let o=`<rect width="600" height="360" fill="#FBF9FF"/>`;
+ for(let v=0;v<=60;v+=10)o+=`<line class="gr" x1="${X0}" y1="${Y(v)}" x2="${X1}" y2="${Y(v)}"/><text x="${X0-8}" y="${Y(v)+4}" class="lb sm" text-anchor="end">${v}</text>`;
+ for(let t=1;t<=24;t++)o+=`<rect x="${X(t)-7}" y="${Y(Math.max(P(t),0))}" width="14" height="${Y1-Y(Math.max(P(t),0))}" class="fs" rx="3"/>`;
+ for(let t=0;t<=24;t+=3)o+=`<text x="${X(t)}" y="${Y1+17}" class="lb sm" text-anchor="middle">${t}</text>`;
+ o+=`<line class="ax" x1="${X0}" y1="${Y1}" x2="${X1+8}" y2="${Y1}"/><line class="ax" x1="${X0}" y1="${Y1}" x2="${X0}" y2="${Y0-10}"/>
+ <text x="${(X0+X1)/2}" y="${Y1+38}" class="lb sm" text-anchor="middle">bulan ke-t</text><text x="16" y="${(Y0+Y1)/2}" class="lb sm" text-anchor="middle" transform="rotate(-90 16 ${(Y0+Y1)/2})">omzet (juta rupiah)</text>
+ <line class="dash" x1="${X0}" y1="${Y(p.D)}" x2="${X1}" y2="${Y(p.D)}"/>`;
+ let d='';for(let t=0;t<=24.001;t+=.1)d+=(d?'L':'M')+X(t).toFixed(1)+','+Y(P(t)).toFixed(1)+' ';
+ o+=`<path d="${d}" class="sc" stroke-width="3.5" stroke-linejoin="round"/>`;
+ let tp=((p.c+p.T/4)%p.T+p.T)%p.T, tn=((p.c+3*p.T/4)%p.T+p.T)%p.T, two=tp+p.T<=24;
+ const ya=Y(p.D+p.A)-16;
+ o+=`<line class="sd" stroke-width="2.2" x1="${X(tp)}" y1="${Y(p.D)}" x2="${X(tp)}" y2="${Y(p.D+p.A)}"/><circle cx="${X(tp)}" cy="${Y(p.D+p.A)}" r="5" class="fd"/><circle cx="${X(tn)}" cy="${Y(p.D-p.A)}" r="5" class="fd"/>`;
+ if(two)o+=`<line class="sd" stroke-width="2.2" x1="${X(tp)}" y1="${ya}" x2="${X(tp+p.T)}" y2="${ya}"/><path class="fd" d="M${X(tp)},${ya} l8,-4 v8 Z M${X(tp+p.T)},${ya} l-8,-4 v8 Z"/><circle cx="${X(tp+p.T)}" cy="${Y(p.D+p.A)}" r="5" class="fd"/>`;
+ if(L){o+=mk(1,X(tp)+20,Y(p.D+p.A*.45))+mk(2,X(tp+p.T/2),ya)+mk(3,X(19.5),Y(p.D))+mk(4,X(tp+p.T),Y(p.D+p.A)+27)+mk(5,X(tn),Y(p.D-p.A)-27)}
+ else{o+=tx(X(tp)+7,Y(p.D+p.A/2)+4,'A','start','lbc')+(two?tx(X(tp+p.T/2),ya-6,'T (periode)','middle','lbc'):'')+tx(X1-4,Y(p.D)-6,'garis tengah','end','sm');
+  if(lab){o+=`<line stroke="#141A3A" stroke-width="1.5" stroke-dasharray="3 3" x1="${X(p.t)}" y1="${Y1}" x2="${X(p.t)}" y2="${Y(P(p.t))}"/><circle cx="${X(p.t)}" cy="${Y(P(p.t))}" r="7" fill="#141A3A" stroke="#fff" stroke-width="2"/>`}}
+ return o;
+}
+function drawGrafik(p,m){
+ const L=m==='label',cx=140,cy=185,r=105,t=rad(p.th),px=cx+r*Math.cos(t),py=cy-r*Math.sin(t),g0=300,g1=580,GX=d=>g0+(g1-g0)*d/360;
+ let o=`<rect width="600" height="360" fill="#FFF8FB"/>
+ <line class="ax" x1="${cx-r-18}" y1="${cy}" x2="${cx+r+18}" y2="${cy}"/><line class="ax" x1="${cx}" y1="${cy-r-18}" x2="${cx}" y2="${cy+r+18}"/>
+ <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#3A4266" stroke-width="2"/>
+ <line class="gr" x1="${g0}" y1="${cy-r}" x2="${g1}" y2="${cy-r}"/><line class="gr" x1="${g0}" y1="${cy+r}" x2="${g1}" y2="${cy+r}"/>
+ <line class="ax" x1="${g0}" y1="${cy}" x2="${g1+10}" y2="${cy}"/><line class="ax" x1="${g0}" y1="${cy-r-18}" x2="${g0}" y2="${cy+r+18}"/>`;
+ for(const d of[90,180,270,360])o+=`<line class="gr" x1="${GX(d)}" y1="${cy-r}" x2="${GX(d)}" y2="${cy+r}"/><text x="${GX(d)}" y="${cy+16}" class="lb sm" text-anchor="middle">${d}°</text>`;
+ o+=`<text x="${g0-6}" y="${cy-r+4}" class="lb sm" text-anchor="end">1</text><text x="${g0-6}" y="${cy+r+4}" class="lb sm" text-anchor="end">−1</text>`;
+ let ds='',dc='';for(let d=0;d<=360;d+=3){ds+=(ds?'L':'M')+GX(d).toFixed(1)+','+(cy-r*Math.sin(rad(d))).toFixed(1)+' ';dc+=(dc?'L':'M')+GX(d).toFixed(1)+','+(cy-r*Math.cos(rad(d))).toFixed(1)+' '}
+ o+=`<path d="${ds}" class="sc" stroke-width="3.2"/><path d="${dc}" stroke="#141A3A" fill="none" stroke-width="2.4" stroke-dasharray="7 5"/>`;
+ if(p.th>0)o+=p.th>=360?`<circle cx="${cx}" cy="${cy}" r="26" class="arc"/>`:`<path class="arc" d="M${cx},${cy} L${cx+26},${cy} A26,26 0 ${p.th>180?1:0} 0 ${cx+26*Math.cos(t)},${cy-26*Math.sin(t)} Z"/>`;
+ o+=`<line class="dash" x1="${px}" y1="${py}" x2="${GX(p.th)}" y2="${py}"/>
+ <line stroke="#141A3A" stroke-width="5" x1="${cx}" y1="${cy}" x2="${px}" y2="${cy}"/><line class="sc" stroke-width="5" x1="${px}" y1="${cy}" x2="${px}" y2="${py}"/>
+ <line stroke="#3A4266" stroke-width="2.4" x1="${cx}" y1="${cy}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="6.5" class="fd" stroke="#fff" stroke-width="2"/>
+ <circle cx="${GX(p.th)}" cy="${py}" r="6" class="fd" stroke="#fff" stroke-width="2"/><circle cx="${GX(p.th)}" cy="${cy-r*Math.cos(t)}" r="5.5" fill="#141A3A" stroke="#fff" stroke-width="2"/>`;
+ if(L){o+=mk(1,(cx+px)/2-14,(cy+py)/2-14)+mk(2,px+22,(cy+py)/2)+mk(3,(cx+px)/2,cy+22)+mk(4,cx+50*Math.cos(t/2),cy-50*Math.sin(t/2))+mk(5,cx-52,cy-52)+mk(6,GX(140),cy-r*Math.sin(rad(140))-24)+mk(7,GX(180),cy+r+24)}
+ else{o+=tx(cx+62,cy-58,'I','middle','sm')+tx(cx-62,cy-58,'II','middle','sm')+tx(cx-62,cy+66,'III','middle','sm')+tx(cx+62,cy+66,'IV','middle','sm')
+ +tx(cx+r+10,cy-8,'x','start','sm')+tx(cx+8,cy-r-10,'y','start','sm')+tx(GX(118),cy-r-8,'y = sin x','middle','lbc')+tx(GX(355),cy-r-8,'y = cos x','end')
+ +tx(px+(Math.cos(t)>=0?10:-10),py+(Math.sin(t)>=0?-10:18),'P(cos θ, sin θ)',Math.cos(t)>=0?'start':'end','sm')}
+ return o;
+}
+function drawSoalGrafik(){
+ const X=d=>70+480*d/360,Y=v=>290-(v+2)*40;let o=`<rect width="600" height="360" fill="#FFF8FB"/>`;
+ for(let v=-2;v<=4;v++)o+=`<line class="gr" x1="70" y1="${Y(v)}" x2="550" y2="${Y(v)}"/><text x="60" y="${Y(v)+4}" class="lb sm" text-anchor="end">${v}</text>`;
+ for(let d=0;d<=360;d+=45)o+=`<line class="gr" x1="${X(d)}" y1="${Y(-2)}" x2="${X(d)}" y2="${Y(4)}"/><text x="${X(d)}" y="${Y(-2)+18}" class="lb sm" text-anchor="middle">${d}°</text>`;
+ o+=`<line class="ax" x1="70" y1="${Y(0)}" x2="562" y2="${Y(0)}"/><line class="ax" x1="70" y1="${Y(-2)}" x2="70" y2="${Y(4)-10}"/>`;
+ let d='';for(let x=0;x<=360;x+=2)d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(2*Math.sin(rad(2*x))+1).toFixed(1)+' ';
+ return o+`<path d="${d}" class="sc" stroke-width="3.5"/>`+tx(570,Y(0)+4,'x','start','sm')+tx(70,Y(4)-16,'y = f(x)','middle','lbc');
+}
+
+/* ====================== DATA LAB ====================== */
+const kuadran=t=>{const a=((t%360)+360)%360;return a%90===0?'Pada sumbu':a<90?'Kuadran I':a<180?'Kuadran II':a<270?'Kuadran III':'Kuadran IV'};
+const LAB={
+ pesawat:{judul:'Pilot mengintip landasan',cerita:'Pesawat terbang mendatar. Pilot menunduk melihat ujung landasan — sudut antara garis horizontal dan garis pandangnya disebut <b>sudut depresi</b>.',
+  params:[{k:'h',lb:'Ketinggian pesawat (h)',min:500,max:10000,step:100,val:3000,u:' m'},{k:'th',lb:'Sudut depresi (θ)',min:15,max:75,step:1,val:30,u:'°'}],
+  lbl:{h:3000,th:35},lk:{h:3000,th:30},draw:drawPesawat,
+  out:p=>[['Jarak mendatar d',fmt(p.h/Math.tan(rad(p.th)),0)+' m'],['Jarak pandang s',fmt(p.h/Math.sin(rad(p.th)),0)+' m'],['tan θ',fmt(Math.tan(rad(p.th)),3)],['sin θ',fmt(Math.sin(rad(p.th)),3)]],
+  rumus:`tan θ = ${fr('h','d')} &nbsp;→&nbsp; d = ${fr('h','tan θ')} &nbsp;&nbsp;|&nbsp;&nbsp; sin θ = ${fr('h','s')} &nbsp;→&nbsp; s = ${fr('h','sin θ')}`,
+  misi:[['Atur θ sehingga jarak mendatar <i>sama</i> dengan ketinggian. Berapa θ?','θ = 45°, sebab tan 45° = 1.'],['Saat θ = 30°, mengapa jarak pandang selalu 2 kali ketinggian?','Karena sin 30° = ½, sehingga s = h : ½ = 2h.'],['Mengapa sudut depresi pilot sama dengan sudut elevasi dari landasan?','Keduanya sudut dalam berseberangan pada dua garis sejajar (garis horizontal ∥ tanah).']]},
+ kapal:{judul:'Navigasi dua lintasan',cerita:'Kapal berlayar dari pelabuhan P ke Q, berbelok, lalu berlayar ke R. Arah ditulis dengan <b>jurusan tiga angka</b>: diukur dari Utara, searah jarum jam.',
+  params:[{k:'d1',lb:'Lintasan pertama PQ',min:10,max:100,step:5,val:40,u:' km'},{k:'b1',lb:'Jurusan PQ',min:0,max:355,step:5,val:50,u:'°',f:pad3},{k:'d2',lb:'Lintasan kedua QR',min:10,max:100,step:5,val:60,u:' km'},{k:'b2',lb:'Jurusan QR',min:0,max:355,step:5,val:170,u:'°',f:pad3}],
+  lbl:{d1:40,b1:50,d2:60,b2:170},lk:{d1:40,b1:50,d2:60,b2:170},draw:drawKapal,
+  out:p=>{const c=kapalCalc(p);return[['Sudut apit ∠PQR',fmt(c.q)+'°'],['Jarak langsung PR',fmt(c.pr)+' km'],['Jurusan R dari P',pad3(c.br)+'°'],['Luas △PQR',fmt(.5*p.d1*p.d2*Math.sin(rad(c.q)))+' km²']]},
+  rumus:`PR² = PQ² + QR² − 2·PQ·QR·cos ∠Q &nbsp;&nbsp;|&nbsp;&nbsp; L = ½·PQ·QR·sin ∠Q`,
+  misi:[['Atur jurusan 050° lalu 170°. Berapa sudut apit di Q, dan dari mana asalnya?','60°, yaitu 180° − (170° − 50°).'],['Kapan jarak PR tepat sama dengan PQ + QR?','Saat kedua jurusan sama (kapal tidak berbelok), sudut apit 180° dan cos 180° = −1.'],['Buat segitiga PQR siku-siku di Q. Rumus apa yang muncul?','Selisih jurusan 90° → cos 90° = 0, aturan cosinus berubah menjadi teorema Pythagoras.']]},
+ menara:{judul:'Mengukur tanpa memanjat',cerita:'Dua pengamat A dan B berdiri segaris dengan kaki menara. Masing-masing mengukur <b>sudut elevasi</b> ke puncak menara. Jarak A–B diketahui.',
+  params:[{k:'d',lb:'Jarak antar pengamat (d)',min:10,max:100,step:5,val:40,u:' m'},{k:'a',lb:'Sudut elevasi A (α)',min:10,max:45,step:1,val:30,u:'°'},{k:'b',lb:'Sudut elevasi B (β)',min:15,max:80,step:1,val:60,u:'°'}],
+  fix:p=>{if(p.b<p.a+5)p.b=p.a+5},lbl:{d:40,a:30,b:60},lk:{d:40,a:30,b:60},draw:drawMenara,
+  out:p=>{const ta=Math.tan(rad(p.a)),tb=Math.tan(rad(p.b)),h=p.d*ta*tb/(tb-ta);return[['Tinggi menara h',fmt(h)+' m'],['Jarak B ke menara',fmt(h/tb)+' m'],['Jarak A ke menara',fmt(h/ta)+' m'],['Sudut puncak (β − α)',(p.b-p.a)+'°']]},
+  rumus:`h = ${fr('d · tan α · tan β','tan β − tan α')} &nbsp;&nbsp;atau&nbsp;&nbsp; h = ${fr('d · sin α · sin β','sin(β − α)')}`,
+  misi:[['Atur d = 40, α = 30°, β = 60°. Buktikan h = 20√3 m.','Sudut puncak 30° → △ABT sama kaki, BT = 40 m, h = 40·sin 60° = 20√3 ≈ 34,6 m.'],['Dekatkan β ke α. Apa yang terjadi pada h? Mengapa?','h membesar sangat cepat: kedua garis pandang hampir sejajar sehingga bertemu sangat jauh (penyebut sin(β − α) mendekati 0).'],['Rumus kedua memakai sin(β − α). Uraikan dengan rumus selisih sudut!','sin(β − α) = sin β cos α − cos β sin α.']]},
+ ekonomi:{judul:'Omzet musiman kedai es krim',cerita:'Omzet banyak usaha naik-turun mengikuti musim. Pola berulang seperti ini dimodelkan dengan <b>fungsi sinus</b>.',
+  params:[{k:'A',lb:'Amplitudo (A)',min:2,max:20,step:1,val:12,u:' juta'},{k:'T',lb:'Periode (T)',min:4,max:24,step:1,val:12,u:' bulan'},{k:'D',lb:'Rata-rata / garis tengah (D)',min:20,max:40,step:1,val:30,u:' juta'},{k:'c',lb:'Pergeseran (c)',min:0,max:12,step:1,val:0,u:' bulan'},{k:'t',lb:'Amati bulan ke-t',min:0,max:24,step:.5,val:3,u:''}],
+  lbl:{A:12,T:12,D:30,c:0,t:0},lk:{A:8,T:12,D:20,c:0,t:0},draw:drawEkonomi,
+  out:p=>[['Omzet maksimum',fmt(p.D+p.A)+' juta'],['Omzet minimum',fmt(p.D-p.A)+' juta'],['Periode',p.T+' bulan'],['P('+fmt(p.t)+')',fmt(p.D+p.A*Math.sin(2*Math.PI/p.T*(p.t-p.c)),2)+' juta']],
+  rumus:`P(t) = D + A · sin( ${fr('360°','T')} · (t − c) )`,
+  misi:[['Buat model dengan omzet maksimum 45 juta, minimum 15 juta, berulang tiap 12 bulan.','A = (45 − 15) : 2 = 15, D = (45 + 15) : 2 = 30, T = 12.'],['Geser c. Yang berubah tinggi puncak atau waktu terjadinya puncak?','Hanya waktunya: grafik bergeser c bulan ke kanan, nilai maksimum tetap D + A.'],['Jika T diperkecil menjadi 6, berapa kali puncak terjadi dalam 2 tahun?','24 : 6 = 4 kali.']]},
+ grafik:{judul:'Dari lingkaran satuan ke grafik',cerita:'Titik P berputar pada lingkaran berjari-jari 1. Tinggi titik (ordinat) adalah <b>sin θ</b>, posisi mendatarnya (absis) adalah <b>cos θ</b>. Jejaknya membentuk grafik.',
+  params:[{k:'th',lb:'Sudut θ',min:0,max:360,step:1,val:50,u:'°',chips:[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]}],
+  lbl:{th:50},lk:{th:50},draw:drawGrafik,
+  out:p=>{const t=rad(p.th),c=Math.cos(t),a=p.th%180;return[['sin θ',fmt(Math.sin(t),3)],['cos θ',fmt(c,3)],['tan θ',Math.abs(c)<1e-9?'tak terdefinisi':fmt(Math.tan(t),3)],['Posisi',kuadran(p.th)],['Sudut acuan',(a>90?180-a:a)+'°'],['sin²θ + cos²θ','1']]},
+  rumus:`sin²θ + cos²θ = 1 &nbsp;|&nbsp; sin(180° − θ) = sin θ &nbsp;|&nbsp; cos(180° − θ) = −cos θ`,
+  misi:[['Temukan dua sudut berbeda dengan sin θ = 0,5.','θ = 30° dan θ = 150° (kuadran I dan II).'],['Di kuadran mana sin θ dan cos θ sama-sama negatif?','Kuadran III (180° < θ < 270°); di sana tan θ justru positif.'],['Kapan grafik sin dan cos berpotongan?','Saat sin θ = cos θ → tan θ = 1 → θ = 45° dan 225°.']]}
+};
+
+/* ====================== DATA KUIS ====================== */
+const JODOH={
+ pesawat:{t:'Nilai sudut istimewa',s:'Menara kontrol butuh nilai eksak, bukan pembulatan! Pasangkan perbandingan trigonometri dengan nilainya.',kiri:'Perbandingan',kanan:'Nilai eksak',
+  p:[['sin 30°',fr(1,2)],['cos 30°',fr(1,2)+'√3'],['sin 45°',fr(1,2)+'√2'],['tan 45°','1'],['tan 60°','√3'],['cos 120°','−'+fr(1,2)]]},
+ kapal:{t:'Aturan segitiga & arah',s:'Nakhoda harus hafal alatnya. Pasangkan nama/situasi dengan rumus atau arah yang tepat.',kiri:'Nama / situasi',kanan:'Rumus / arah',
+  p:[['Aturan sinus',fr('a','sin A')+' = '+fr('b','sin B')+' = '+fr('c','sin C')],['Aturan cosinus','a² = b² + c² − 2bc·cos A'],['Mencari sudut dari tiga sisi','cos A = '+fr('b² + c² − a²','2bc')],['Luas segitiga (dua sisi & sudut apit)','L = ½·ab·sin C'],['Jurusan tiga angka 090°','Arah Timur'],['Jurusan tiga angka 225°','Arah Barat Daya']]},
+ menara:{t:'Rumus jumlah & selisih sudut',s:'Teknisi menara bekerja dengan dua sudut sekaligus. Pasangkan bentuk di kiri dengan uraiannya.',kiri:'Bentuk',kanan:'Uraian / nilai',
+  p:[['sin (A + B)','sin A cos B + cos A sin B'],['sin (A − B)','sin A cos B − cos A sin B'],['cos (A + B)','cos A cos B − sin A sin B'],['cos (A − B)','cos A cos B + sin A sin B'],['tan (A + B)',fr('tan A + tan B','1 − tan A tan B')],['sin 75°',fr('√6 + √2','4')]]},
+ ekonomi:{t:'Sudut rangkap & perkalian–penjumlahan',s:'Analis menyederhanakan model sebelum menghitung. Pasangkan bentuk di kiri dengan bentuk setaranya.',kiri:'Bentuk',kanan:'Bentuk setara',
+  p:[['sin 2A','2 sin A cos A'],['cos 2A','cos²A − sin²A'],['tan 2A',fr('2 tan A','1 − tan²A')],['2 sin A cos B','sin (A + B) + sin (A − B)'],['2 cos A cos B','cos (A + B) + cos (A − B)'],['sin A + sin B','2 sin ½(A + B) cos ½(A − B)']]},
+ grafik:{t:'Membaca persamaan grafik',s:'Tanpa menggambar, tentukan ciri grafiknya. Pasangkan pertanyaan dengan jawabannya.',kiri:'Pertanyaan',kanan:'Jawaban',
+  p:[['Amplitudo y = 4 sin 2x','4'],['Periode y = 4 sin 2x','180°'],['Periode y = cos ½x','720°'],['Nilai maksimum y = 2 cos x + 5','7'],['Nilai minimum y = 2 cos x + 5','3'],['Pergeseran y = sin (x − 60°)','60° ke kanan']]}
+};
+const LABEL={
+ pesawat:['Garis horizontal (arah pandang mendatar)','Sudut depresi','Ketinggian pesawat — sisi depan sudut','Jarak mendatar — sisi samping sudut','Garis pandang — sisi miring','Sudut elevasi dari landasan'],
+ kapal:['Arah Utara (acuan jurusan)','Jurusan tiga angka lintasan pertama','Lintasan pertama (PQ)','Sudut apit di titik belok Q','Jarak langsung PR — sisi di depan sudut apit'],
+ menara:['Tinggi menara','Sudut elevasi pengamat jauh (α)','Sudut elevasi pengamat dekat (β)','Jarak antar pengamat','Garis pandang pengamat jauh'],
+ ekonomi:['Amplitudo','Periode','Garis tengah (nilai rata-rata)','Titik maksimum','Titik minimum'],
+ grafik:['Jari-jari lingkaran satuan (r = 1)','sin θ — ordinat titik P','cos θ — absis titik P','Sudut θ','Kuadran II','Grafik y = sin x','Grafik y = cos x']
+};
+
+/* ====================== DATA LKPD ====================== */
+const KEG=[
+ {st:'pesawat',t:'Kegiatan 1 · Pendekatan Pesawat',fig:()=>drawPesawat(LAB.pesawat.lk,'lkpd'),
+  stim:'Sebuah pesawat latih terbang mendatar pada ketinggian <b>3.000 m</b> menuju landasan. Pukul 09.00 pilot melihat ujung landasan dengan sudut depresi <b>30°</b>. Tepat <b>satu menit</b> kemudian, sudut depresinya menjadi <b>60°</b>. (Gambar menunjukkan posisi pukul 09.00.)',
+  eks:'Di Lab Virtual stasiun Pesawat, atur h = 3.000 m. Catat jarak mendatar d untuk:',ef:['θ = 30° → d =','θ = 60° → d =']},
+ {st:'kapal',t:'Kegiatan 2 · Pelayaran KM Nusantara',fig:()=>drawKapal(LAB.kapal.lk,'lkpd'),
+  stim:'KM Nusantara berangkat dari pelabuhan P dengan jurusan tiga angka <b>050°</b> sejauh <b>40 km</b> ke titik Q, lalu berbelok dengan jurusan <b>170°</b> sejauh <b>60 km</b> hingga tiba di R. Kapal menghabiskan solar <b>3 liter per km</b>.',
+  eks:'Di Lab Virtual stasiun Kapal, masukkan data di atas. Catat:',ef:['Sudut apit ∠PQR =','Jurusan R dari P =']},
+ {st:'menara',t:'Kegiatan 3 · Tinggi Menara BTS',fig:()=>drawMenara(LAB.menara.lk,'lkpd'),
+  stim:'Seorang teknisi mengukur tinggi menara BTS tanpa memanjatnya. Dari titik A ia mengukur sudut elevasi puncak menara <b>30°</b>. Ia berjalan <b>40 m</b> mendekati menara ke titik B dan mengukur sudut elevasi <b>60°</b>. Tinggi alat ukur diabaikan.',
+  eks:'Di Lab Virtual stasiun Menara, tetapkan d = 40 m dan α = 30°. Catat tinggi menara untuk:',ef:['β = 60° → h =','β = 45° → h =']},
+ {st:'ekonomi',t:'Kegiatan 4 · Omzet Kedai “Dingin Ceria”',fig:()=>drawEkonomi(LAB.ekonomi.lk,'lkpd'),
+  stim:'Omzet bulanan (dalam juta rupiah) kedai es krim “Dingin Ceria” dimodelkan dengan <b>P(t) = 20 + 8 sin (30t)°</b>, dengan t = 1 untuk Januari, t = 2 untuk Februari, …, t = 12 untuk Desember. Biaya operasional kedai tetap <b>Rp16 juta per bulan</b>.',
+  eks:'Di Lab Virtual stasiun Ekonomi, atur A = 8, T = 12, D = 20, c = 0. Geser “bulan ke-t” dan catat:',ef:['P(3) =','P(9) =']},
+ {st:'grafik',t:'Kegiatan 5 · Detektif Grafik',fig:drawSoalGrafik,
+  stim:'Grafik di samping menunjukkan sebuah fungsi trigonometri <b>y = f(x)</b> pada interval 0° ≤ x ≤ 360°. Amati nilai maksimum, nilai minimum, dan jarak antar puncaknya.',
+  eks:'Baca grafik, lalu cocokkan dengan Lab Virtual stasiun Grafik. Catat:',ef:['Nilai maksimum & minimum =','Periode =']}
+];
+const SOAL=[
+ {id:'q1',st:'pesawat',type:'pg',lv:'Penerapan',q:'Jarak mendatar yang ditempuh pesawat selama satu menit tersebut adalah …',
+  o:['1.000√3 m','2.000√3 m','3.000√3 m','4.000√3 m','6.000 m'],a:1,
+  b:'d₁ = 3.000 : tan 30° = 3.000√3 m dan d₂ = 3.000 : tan 60° = 1.000√3 m. Jarak tempuh = d₁ − d₂ = <b>2.000√3 m ≈ 3.464 m</b>.'},
+ {id:'q2',st:'pesawat',type:'bs',lv:'Penalaran',q:'Tentukan Benar atau Salah setiap pernyataan berikut.',
+  it:[['Kelajuan pesawat sekitar 208 km/jam.',true],['Pukul 09.00, jarak pandang pilot ke ujung landasan adalah 6.000 m.',true],['Pukul 09.01, jarak mendatar pesawat ke ujung landasan lebih besar daripada ketinggiannya.',false],['Jika ketinggian pesawat 6.000 m dengan sudut-sudut depresi yang sama, jarak tempuhnya menjadi dua kali lipat.',true]],
+  b:'(1) <b>Benar</b>: 3,464 km/menit × 60 ≈ 207,8 km/jam. (2) <b>Benar</b>: s = 3.000 : sin 30° = 6.000 m. (3) <b>Salah</b>: d₂ = 1.000√3 ≈ 1.732 m &lt; 3.000 m. (4) <b>Benar</b>: d sebanding dengan h.'},
+ {id:'q3',st:'kapal',type:'isi',lv:'Penerapan',q:'Jarak terdekat kapal di R ke pelabuhan P adalah … km. (Bulatkan sampai satu desimal.)',a:52.9,tol:.15,u:'km',
+  b:'∠PQR = 180° − (170° − 50°) = 60°. PR² = 40² + 60² − 2·40·60·cos 60° = 1.600 + 3.600 − 2.400 = 2.800, sehingga PR = 20√7 ≈ <b>52,9 km</b>.'},
+ {id:'q4',st:'kapal',type:'pgk',lv:'Penalaran',q:'Pilih <u>semua</u> pernyataan yang benar. (Jawaban benar lebih dari satu.)',
+  o:['Besar ∠PQR adalah 60°.','Aturan cosinus tepat digunakan karena diketahui dua sisi dan sudut yang diapitnya.','Luas daerah segitiga PQR adalah 1.200 km².','Pulang langsung dari R ke P menghemat lebih dari 100 liter solar dibanding kembali melewati Q.'],a:[0,1,3],
+  b:'Pernyataan 1, 2, dan 4 <b>benar</b>. Luas = ½·40·60·sin 60° = 600√3 ≈ 1.039 km² (bukan 1.200). Lewat Q: 100 km × 3 = 300 liter; langsung: 52,9 km × 3 ≈ 158,7 liter; hemat ≈ 141 liter.'},
+ {id:'q5',st:'menara',type:'pg',lv:'Penerapan',q:'Tinggi menara BTS tersebut adalah …',
+  o:['20 m','20√2 m','20√3 m','40 m','40√3 m'],a:2,
+  b:'Pada △ABT: ∠A = 30°, ∠ABT = 120°, maka ∠ATB = 30° → segitiga sama kaki, BT = AB = 40 m. Tinggi h = BT · sin 60° = 40 · ½√3 = <b>20√3 m ≈ 34,6 m</b>.'},
+ {id:'q6',st:'menara',type:'ur',lv:'Penalaran',q:'Teknisi ingin memasang kamera di titik C sehingga sudut elevasi ke puncak menara adalah 75°. <b>Tanpa kalkulator</b>: (a) tentukan nilai eksak tan 75° dengan rumus jumlah sudut; (b) tentukan jarak C ke kaki menara; (c) jelaskan mengapa pengukuran dari jarak yang sangat dekat lebih peka terhadap kesalahan pembacaan sudut.',
+  b:'<b>Kunci (skor maks 10, dinilai guru).</b> (a) tan 75° = tan(45° + 30°) = (1 + ⅓√3) : (1 − ⅓√3) = (√3 + 1) : (√3 − 1) = <b>2 + √3</b> [4]. (b) Jarak = 20√3 : (2 + √3) = 20√3(2 − √3) = <b>40√3 − 60 ≈ 9,28 m</b> [4]. (c) Untuk sudut besar nilai tangen berubah sangat cepat, sehingga selisih 1° saja mengubah hasil hitung jauh lebih besar daripada pada sudut kecil [2].'},
+ {id:'q7',st:'ekonomi',type:'bs',lv:'Penalaran',q:'Tentukan Benar atau Salah setiap pernyataan berikut.',
+  it:[['Omzet tertinggi Rp28 juta terjadi pada bulan Maret.',true],['Pola omzet berulang setiap 12 bulan.',true],['Omzet bulan Januari lebih rendah daripada omzet bulan Mei.',false],['Omzet bulan Juni sama dengan rata-rata omzet tahunan.',true]],
+  b:'(1) <b>Benar</b>: sin 90° = 1 saat t = 3 → 28. (2) <b>Benar</b>: periode = 360° : 30° = 12. (3) <b>Salah</b>: P(1) = 20 + 8·sin 30° = 24 dan P(5) = 20 + 8·sin 150° = 24, sama besar. (4) <b>Benar</b>: P(6) = 20 + 8·sin 180° = 20 = garis tengah.'},
+ {id:'q8',st:'ekonomi',type:'isi',lv:'Penalaran',q:'Banyak bulan dalam setahun ketika kedai <i>merugi</i> (omzet kurang dari biaya operasional) adalah … bulan.',a:3,tol:0,u:'bulan',
+  b:'20 + 8 sin(30t)° &lt; 16 ⟺ sin(30t)° &lt; −½ ⟺ 210° &lt; 30t &lt; 330° ⟺ 7 &lt; t &lt; 11. Jadi t = 8, 9, 10 (Agustus–Oktober): <b>3 bulan</b>. Bulan Juli dan November tepat impas.'},
+ {id:'q9',st:'grafik',type:'pg',lv:'Pemahaman',q:'Persamaan yang sesuai dengan grafik tersebut adalah …',
+  o:['y = 2 sin x + 1','y = sin 2x + 2','y = 2 cos 2x + 1','y = 2 sin 2x + 1','y = 3 sin 2x'],a:3,
+  b:'Maksimum 3 dan minimum −1 → amplitudo (3 − (−1)) : 2 = 2, garis tengah y = 1. Periode 180° → b = 360° : 180° = 2. Grafik melalui (0°, 1) dan naik → bentuk sinus: <b>y = 2 sin 2x + 1</b>.'},
+ {id:'q10',st:'grafik',type:'isi',lv:'Penalaran',q:'Banyak nilai x pada interval 0° ≤ x ≤ 360° yang memenuhi f(x) = 2 adalah …',a:4,tol:0,u:'nilai',
+  b:'2 sin 2x + 1 = 2 ⟺ sin 2x = ½ ⟺ 2x = 30°, 150°, 390°, 510° ⟺ x = 15°, 75°, 195°, 255°. Ada <b>4</b> penyelesaian (garis y = 2 memotong grafik di 4 titik).'}
+];
+const TIPE={pg:'Pilihan Ganda',bs:'Benar – Salah',pgk:'Pilihan Ganda Kompleks',isi:'Isian Singkat',ur:'Uraian'};
+
+/* ====================== STATE ====================== */
+const S={tab:'home',st:'pesawat',lab:{},prog:{}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function mark(st,k,v){const p=S.prog[st]||(S.prog[st]={});if(k==='lab')p.lab=true;else p[k]=Math.max(p[k]||0,v);store.set('trigolab-prog',S.prog)}
+const stbar=()=>`<div class="stbar noprint">${ST.map(s=>`<button data-st="${s.id}" data-go="${s.id}" class="${s.id===S.st?'on':''}">${s.em} ${s.nm}</button>`).join('')}</div>`;
+function go(tab,st){if(st)S.st=st;S.tab=tab;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+tab));
+ ({home:renderHome,lab:renderLab,jodoh:renderJodoh,label:renderLabel,lkpd:renderLKPD})[tab]();window.scrollTo(0,0)}
+function bindBar(v,tab){$$('[data-go]',v).forEach(b=>b.onclick=()=>go(tab,b.dataset.go))}
+
+/* ====================== BERANDA ====================== */
+function renderHome(){
+ const v=$('#v-home');
+ v.innerHTML=`<div class="hero"><span class="tag">Matematika Tingkat Lanjut · Kelas 11</span>
+ <h1>Laboratorium Virtual Trigonometri</h1>
+ <p>Lima masalah dunia nyata, lima stasiun percobaan. Geser, amati, jodohkan, lalu taklukkan soal HOTS — bekal praktikum Ujian Akhir Semester.</p>
+ <button class="btn" data-t="lab">🔬 Mulai Praktikum</button> <button class="btn ghost" data-t="lkpd">📝 Buka LKPD</button></div>
+ <div class="steps">
+  <div class="step"><b>1</b><strong>Eksplorasi</strong><br><small>Geser slider di Lab Virtual dan amati perubahan gambar serta hasil hitungnya.</small></div>
+  <div class="step"><b>2</b><strong>Jodohkan Rumus</strong><br><small>Pasangkan bentuk trigonometri dengan sudut, nilai, atau rumus analitiknya.</small></div>
+  <div class="step"><b>3</b><strong>Jodohkan Gambar</strong><br><small>Pasangkan nomor bagian pada gambar dengan nama bagiannya.</small></div>
+  <div class="step"><b>4</b><strong>LKPD HOTS</strong><br><small>Kerjakan 10 soal bergaya AKM, periksa skor, lalu cetak untuk dikumpulkan.</small></div>
+ </div>
+ <h2>Pilih stasiun</h2>
+ <div class="stgrid">${ST.map(s=>{const p=S.prog[s.id]||{};return`<button class="stcard" data-st="${s.id}" data-go="${s.id}"><div class="em">${s.em}</div><h3>${s.nm}</h3><b>${s.topik}</b><small>${s.desc}</small>
+  <div class="pg3"><i class="${p.lab?'y':''}">Lab ${p.lab?'✓':''}</i><i class="${p.jodoh?'y':''}">Rumus ${p.jodoh?'★'.repeat(p.jodoh):''}</i><i class="${p.label?'y':''}">Gambar ${p.label?'★'.repeat(p.label):''}</i></div></button>`}).join('')}</div>
+ <details class="rumus"><summary>📌 Kartu Rumus — buka saat butuh</summary><div class="rgrid">
+  <div><h4>Segitiga siku-siku</h4>sin θ = ${fr('depan','miring')}, cos θ = ${fr('samping','miring')}, tan θ = ${fr('depan','samping')}</div>
+  <div><h4>Aturan sinus & cosinus</h4>${fr('a','sin A')} = ${fr('b','sin B')} = ${fr('c','sin C')}<br>a² = b² + c² − 2bc cos A<br>L = ½ ab sin C</div>
+  <div><h4>Jumlah & selisih sudut</h4>sin(A ± B) = sin A cos B ± cos A sin B<br>cos(A ± B) = cos A cos B ∓ sin A sin B<br>tan(A ± B) = ${fr('tan A ± tan B','1 ∓ tan A tan B')}</div>
+  <div><h4>Sudut rangkap</h4>sin 2A = 2 sin A cos A<br>cos 2A = cos²A − sin²A = 1 − 2 sin²A = 2 cos²A − 1<br>tan 2A = ${fr('2 tan A','1 − tan²A')}</div>
+  <div><h4>Perkalian → penjumlahan</h4>2 sin A cos B = sin(A+B) + sin(A−B)<br>2 cos A cos B = cos(A+B) + cos(A−B)<br>−2 sin A sin B = cos(A+B) − cos(A−B)</div>
+  <div><h4>Grafik y = a sin b(x − c) + d</h4>Amplitudo |a| · Periode ${fr('360°','|b|')}<br>Maks d + |a| · Min d − |a| · Geser c ke kanan</div>
+ </div></details>`;
+ $$('[data-t]',v).forEach(b=>b.onclick=()=>go(b.dataset.t));bindBar(v,'lab');
+}
+
+/* ====================== LAB ====================== */
+function renderLab(){
+ const st=S.st,c=LAB[st],s=stOf(st),v=$('#v-lab');v.dataset.st=st;
+ const p=S.lab[st]||(S.lab[st]=Object.fromEntries(c.params.map(q=>[q.k,q.val])));
+ v.innerHTML=stbar()+`<div class="panel"><div class="phead"><h2>${s.em} Stasiun ${s.nm}: ${c.judul}</h2><p>${c.cerita}</p></div>
+ <div class="pbody labgrid"><div><svg class="scene" viewBox="0 0 600 360" id="labsvg" role="img" aria-label="Gambar percobaan ${s.nm}"></svg>
+  <div class="fbox"><small>Rumus yang bekerja</small>${c.rumus}</div></div>
+ <div>${c.params.map(q=>`<div class="ctrl"><label for="s-${q.k}">${q.lb}<output id="o-${q.k}"></output></label><input type="range" id="s-${q.k}" data-k="${q.k}" min="${q.min}" max="${q.max}" step="${q.step}"></div>${q.chips?`<div class="chips">${q.chips.map(x=>`<button data-chip="${q.k}" data-v="${x}">${x}°</button>`).join('')}</div>`:''}`).join('')}
+  <div class="outs" id="outs"></div>
+  <div class="misi"><h4>🎯 Misi pengamatan</h4>${c.misi.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  <p style="margin-top:12px"><button class="btn sm" data-n="jodoh">🧩 Lanjut: Jodohkan Rumus</button> <button class="btn sm ghost" data-n="label">🎯 Jodohkan Gambar</button></p></div></div></div>`;
+ const upd=()=>{if(c.fix)c.fix(p);$('#labsvg').innerHTML=c.draw(p,'lab');
+  c.params.forEach(q=>{$('#s-'+q.k).value=p[q.k];$('#o-'+q.k).textContent=(q.f?q.f(p[q.k]):fmt(p[q.k]))+q.u});
+  $('#outs').innerHTML=c.out(p).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')};
+ $$('input[type=range]',v).forEach(i=>i.oninput=()=>{p[i.dataset.k]=+i.value;upd();mark(st,'lab')});
+ $$('[data-chip]',v).forEach(b=>b.onclick=()=>{p[b.dataset.chip]=+b.dataset.v;upd();mark(st,'lab')});
+ $$('[data-n]',v).forEach(b=>b.onclick=()=>go(b.dataset.n));bindBar(v,'lab');upd();
+}
+
+/* ====================== MESIN JODOH ====================== */
+function matchEngine(root,total,mode,onDone){
+ let sel=null,done=0,miss=0;
+ const upd=()=>{$('.mprog i',root).style.width=(done/total*100)+'%';$('.mstat',root).textContent=`${done}/${total} pasangan · ${miss} salah`};
+ $$('[data-side]',root).forEach(el=>{
+  const act=()=>{
+   if(el.classList.contains('ok'))return;
+   if(!sel){sel=el;el.classList.add('sel');return}
+   if(sel===el){el.classList.remove('sel');sel=null;return}
+   if(sel.dataset.side===el.dataset.side){sel.classList.remove('sel');sel=el;el.classList.add('sel');return}
+   const a=sel;a.classList.remove('sel');sel=null;
+   if(a.dataset.key===el.dataset.key){done++;[a,el].forEach(x=>{x.classList.add('ok');if(x instanceof HTMLElement){const b=document.createElement('b');b.className='pn';b.textContent=mode==='label'?x.dataset.key:done;x.appendChild(b)}})}
+   else{miss++;[a,el].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no'),450)})}
+   upd();if(done===total)onDone(miss)};
+  el.addEventListener('click',act);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+ upd();
+}
+function finish(v,tab,miss){
+ const st=S.st,stars=miss===0?3:miss<=2?2:1,i=ST.findIndex(s=>s.id===st),nx=ST[(i+1)%ST.length];mark(st,tab,stars);
+ const r=$('.result',v);r.hidden=false;
+ r.innerHTML=`<div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h3>${['','Selesai! Ulangi supaya makin lancar.','Bagus! Tinggal sedikit lagi sempurna.','Sempurna, tanpa salah!'][stars]}</h3><p>${miss} kali salah pasang.</p>
+ <button class="btn sm ghost" data-r="again">🔄 Ulangi</button> <button class="btn sm" data-r="next">Stasiun ${nx.nm} ${nx.em} →</button>`;
+ $('[data-r=again]',r).onclick=()=>go(tab);$('[data-r=next]',r).onclick=()=>go(tab,nx.id);r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderJodoh(){
+ const st=S.st,J=JODOH[st],s=stOf(st),v=$('#v-jodoh');v.dataset.st=st;
+ const item=(side,[i,h])=>`<button class="mi" data-side="${side}" data-key="${i}">${h}</button>`;
+ v.innerHTML=stbar()+`<div class="panel"><div class="phead"><h2>${s.em} ${s.nm} · ${J.t}</h2><p>${J.s}</p></div><div class="pbody">
+ <p class="hint">Cara main: ketuk satu kartu di kiri, lalu ketuk pasangannya di kanan. Pasangan benar akan terkunci hijau.</p>
+ <div class="mbar"><div class="mprog"><i></i></div><span class="mstat"></span></div>
+ <div class="mcols"><div><h4>${J.kiri}</h4>${shuffle(J.p.map((p,i)=>[i,p[0]])).map(x=>item('L',x)).join('')}</div><div><h4>${J.kanan}</h4>${shuffle(J.p.map((p,i)=>[i,p[1]])).map(x=>item('R',x)).join('')}</div></div>
+ <div class="result" hidden></div></div></div>`;
+ bindBar(v,'jodoh');matchEngine(v,J.p.length,'jodoh',m=>finish(v,'jodoh',m));
+}
+function renderLabel(){
+ const st=S.st,N=LABEL[st],s=stOf(st),v=$('#v-label');v.dataset.st=st;
+ v.innerHTML=stbar()+`<div class="panel"><div class="phead"><h2>${s.em} ${s.nm} · Kenali bagian gambarnya</h2><p>Setiap nomor menandai satu bagian pada gambar. Pasangkan nomor dengan nama bagian yang tepat.</p></div><div class="pbody">
+ <p class="hint">Cara main: ketuk lingkaran bernomor pada gambar, lalu ketuk nama bagiannya (boleh juga sebaliknya).</p>
+ <div class="mbar"><div class="mprog"><i></i></div><span class="mstat"></span></div>
+ <svg class="scene" viewBox="0 0 600 360" style="max-width:760px;margin:0 auto">${LAB[st].draw(LAB[st].lbl,'label')}</svg>
+ <div class="names">${shuffle(N.map((n,i)=>[i+1,n])).map(([k,n])=>`<button class="mi" data-side="R" data-key="${k}">${n}</button>`).join('')}</div>
+ <div class="result" hidden></div></div></div>`;
+ bindBar(v,'label');matchEngine(v,N.length,'label',m=>finish(v,'label',m));
+}
+
+/* ====================== LKPD ====================== */
+function qHTML(q,n){
+ let body='';
+ if(q.type==='pg')body=q.o.map((o,i)=>`<label class="o"><input type="radio" name="${q.id}" value="${i}"> <span>${'ABCDE'[i]}. ${o}</span></label>`).join('');
+ if(q.type==='pgk')body=q.o.map((o,i)=>`<label class="o"><input type="checkbox" name="${q.id}" value="${i}"> <span>${o}</span></label>`).join('');
+ if(q.type==='bs')body=`<table><tr><th>Pernyataan</th><th class="c">Benar</th><th class="c">Salah</th></tr>${q.it.map((t,i)=>`<tr><td>${t[0]}</td><td class="c"><input type="radio" name="${q.id}_${i}" value="B" aria-label="Benar"></td><td class="c"><input type="radio" name="${q.id}_${i}" value="S" aria-label="Salah"></td></tr>`).join('')}</table>`;
+ if(q.type==='isi')body=`<p>Jawaban: <input type="text" class="short" name="${q.id}" inputmode="decimal" autocomplete="off"> ${q.u}</p>`;
+ if(q.type==='ur')body=`<textarea name="${q.id}" placeholder="Tulis langkah penyelesaianmu di sini…"></textarea>`;
+ return`<div class="q" id="qb-${q.id}"><div class="qh"><b>Soal ${n}</b><span>${TIPE[q.type]}</span><span>${q.lv}</span><span class="qs">10 poin</span></div><div>${q.q}</div>${body}<div class="bahas" hidden>💡 ${q.b}</div></div>`;
+}
+function renderLKPD(){
+ const v=$('#v-lkpd');if(v.dataset.ready){return}v.dataset.ready=1;let n=0;
+ v.innerHTML=`<div class="lk"><div class="lkhead"><h2>📝 LKPD Praktikum Trigonometri — Soal HOTS bergaya AKM/TKA</h2>
+ <div>Matematika Tingkat Lanjut · Kelas XI · Persiapan Praktikum Ujian Akhir Semester · Waktu 90 menit</div>
+ <div class="idg">${[['nama','Nama'],['kelas','Kelas'],['absen','No. Absen / Kelompok'],['tgl','Tanggal']].map(([k,l])=>`<div><label for="id_${k}">${l}</label><input type="text" id="id_${k}" name="id_${k}"></div>`).join('')}</div></div>
+ <h3>Tujuan pembelajaran</h3><ul class="tight"><li>Memodelkan masalah kontekstual dengan perbandingan trigonometri, aturan sinus, dan aturan cosinus.</li><li>Menggunakan rumus jumlah–selisih sudut dan sudut rangkap untuk memperoleh nilai eksak.</li><li>Menafsirkan amplitudo, periode, dan nilai ekstrem fungsi trigonometri dari grafik maupun persamaan.</li></ul>
+ <h3>Petunjuk</h3><ul class="tight"><li>Setiap kegiatan diawali <b>eksplorasi di Lab Virtual</b>; catat hasil pengamatanmu.</li><li>Kerjakan soal tanpa kalkulator kecuali diminta membulatkan. Gunakan √2 ≈ 1,41; √3 ≈ 1,73; √7 ≈ 2,65.</li><li>Tekan <b>Periksa Jawaban</b> setelah semua soal selesai. Soal uraian dinilai oleh guru.</li></ul>
+ ${KEG.map(k=>`<section class="keg" data-st="${k.st}"><header><h3>${stOf(k.st).em} ${k.t}</h3><button class="btn sm ghost noprint" data-lab="${k.st}">🔬 Buka Lab</button></header><div class="kb">
+  <div class="stim"><div><h4>Stimulus</h4><p style="margin:0">${k.stim}</p></div><svg class="scene" viewBox="0 0 600 360">${k.fig()}</svg></div>
+  <div class="eks"><b>Eksplorasi.</b> ${k.eks}<div class="row">${k.ef.map((f,i)=>`<label>${f} <input type="text" name="ex_${k.st}_${i}"></label>`).join('')}</div></div>
+  ${SOAL.filter(q=>q.st===k.st).map(q=>qHTML(q,++n)).join('')}</div></section>`).join('')}
+ <h3>Refleksi</h3><textarea name="refleksi" placeholder="Bagian mana yang paling menantang? Rumus apa yang masih perlu kamu latih sebelum ujian?"></textarea>
+ <div class="lkfoot"><button class="btn noprint" id="cek">✅ Periksa Jawaban</button><button class="btn ghost noprint" id="cetak">🖨️ Cetak / Simpan PDF</button><button class="btn ghost noprint" id="reset">🗑️ Hapus Jawaban</button><span class="skor" id="skor" hidden></span></div></div>`;
+ const fields=()=>$$('input,textarea',v),key=e=>e.name+((e.type==='radio'||e.type==='checkbox')?':'+e.value:'');
+ const sv=store.get('trigolab-lkpd')||{};
+ fields().forEach(e=>{const k=key(e);if(k in sv){if(e.type==='radio'||e.type==='checkbox')e.checked=sv[k];else e.value=sv[k]}});
+ v.addEventListener('input',()=>{const o={};fields().forEach(e=>{o[key(e)]=(e.type==='radio'||e.type==='checkbox')?e.checked:e.value});store.set('trigolab-lkpd',o)});
+ $$('[data-lab]',v).forEach(b=>b.onclick=()=>go('lab',b.dataset.lab));
+ $('#cetak').onclick=()=>window.print();
+ $('#reset').onclick=()=>{if($('#reset').dataset.c){store.del('trigolab-lkpd');delete v.dataset.ready;renderLKPD();window.scrollTo(0,0)}else{$('#reset').dataset.c=1;$('#reset').textContent='Yakin? Ketuk sekali lagi'}};
+ $('#cek').onclick=()=>{let tot=0;
+  SOAL.forEach(q=>{const box=$('#qb-'+q.id);let sc=null;
+   if(q.type==='pg'){const c=$('input:checked',box);sc=c&&+c.value===q.a?10:0}
+   if(q.type==='pgk'){const c=$$('input:checked',box).map(x=>+x.value),r=c.filter(x=>q.a.includes(x)).length,w=c.length-r;sc=Math.max(0,r-w)/q.a.length*10}
+   if(q.type==='bs'){let r=0;q.it.forEach((t,i)=>{const c=$(`input[name=${q.id}_${i}]:checked`,box);if(c&&(c.value==='B')===t[1])r++});sc=r/q.it.length*10}
+   if(q.type==='isi'){const x=parseFloat($('input',box).value.replace(/\./g,'').replace(',','.')),y=parseFloat($('input',box).value.replace(',','.'));sc=[x,y].some(z=>!isNaN(z)&&Math.abs(z-q.a)<=q.tol+1e-9)?10:0}
+   box.classList.remove('benar','salah','sebagian');
+   if(sc!==null){tot+=sc;box.classList.add(sc===10?'benar':sc>0?'sebagian':'salah');$('.qs',box).textContent=fmt(sc)+' / 10'}else $('.qs',box).textContent='dinilai guru';
+   $('.bahas',box).hidden=false});
+  const k=$('#skor');k.hidden=false;k.textContent=`Skor otomatis: ${fmt(tot)} / 90 · Uraian (maks 10) dinilai guru`;k.scrollIntoView({behavior:'smooth',block:'center'})};
+}
+
+/* ====================== MULAI ====================== */
+if(typeof document!=='undefined'){
+ S.prog=store.get('trigolab-prog')||{};
+ $$('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+ go('home');
+}
+</script>
+</body>
+</html>
